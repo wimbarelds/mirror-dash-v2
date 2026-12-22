@@ -18,8 +18,6 @@ function mapBusPass(data: TimingPoint, now: number) {
       ...bus,
       ExpectedArrivalTime: new Date(bus.ExpectedArrivalTime),
       ExpectedDepartureTime: new Date(bus.ExpectedDepartureTime),
-      TargetArrivalTime: new Date(bus.TargetArrivalTime),
-      TargetDepartureTime: new Date(bus.TargetDepartureTime),
     }))
     .filter((item) => item.ExpectedDepartureTime.getTime() > now)
     .slice(0, MAX_BUSSES);

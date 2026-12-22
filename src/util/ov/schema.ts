@@ -1,58 +1,18 @@
 import { z } from 'zod';
 
-const StopSchema = z.object({
-  Longitude: z.number(),
-  Latitude: z.number(),
-  TimingPointTown: z.string(),
-  TimingPointName: z.string(),
-  TimingPointCode: z.string(),
-  StopAreaCode: z.string().nullable(),
-  TimingPointWheelChairAccessible: z.string(),
-  TimingPointVisualAccessible: z.string(),
-});
-
+/*
+ * Only what the screen shows. The API sends much more, and drops or adds fields without notice:
+ * requiring one that nothing uses would blank the busses for no reason.
+ */
 const PassSchema = z.object({
-  IsTimingStop: z.boolean(),
-  DestinationName50: z.string(),
-  DataOwnerCode: z.string(),
-  OperatorCode: z.string(),
-  FortifyOrderNumber: z.number(),
-  TransportType: z.string(),
-  Latitude: z.number(),
-  Longitude: z.number(),
-  JourneyNumber: z.number(),
-  JourneyPatternCode: z.number(),
-  LocalServiceLevelCode: z.number(),
-  LineDirection: z.number(),
-  OperationDate: z.string(),
-  TimingPointCode: z.string(),
-  WheelChairAccessible: z.string(),
-  LineName: z.string(),
   LinePublicNumber: z.string(),
-  LastUpdateTimeStamp: z.string(),
-  DestinationCode: z.string(),
-  ExpectedDepartureTime: z.string(),
-  UserStopOrderNumber: z.number(),
-  ProductFormulaType: z.string(),
-  TimingPointName: z.string(),
-  LinePlanningNumber: z.string(),
-  TimingPointDataOwnerCode: z.string(),
-  TimingPointTown: z.string(),
-  TripStopStatus: z.string(),
-  UserStopCode: z.string(),
-  JourneyStopType: z.string(),
-  TargetArrivalTime: z.string(),
-  TargetDepartureTime: z.string(),
+  DestinationName50: z.string(),
   ExpectedArrivalTime: z.string(),
-  NumberOfCoaches: z.number().optional(),
-  TimingPointWheelChairAccessible: z.string(),
-  TimingPointVisualAccessible: z.string(),
+  ExpectedDepartureTime: z.string(),
 });
 
 const TimingPointSchema = z.object({
-  Stop: StopSchema,
   Passes: z.record(z.string(), PassSchema),
-  GeneralMessages: z.object({}),
 });
 
 export const OVDataSchema = z.record(z.string(), TimingPointSchema);
